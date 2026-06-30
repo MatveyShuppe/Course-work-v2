@@ -1,0 +1,72 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:local="using:Corse_Project"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="Corse_Project.ClientsPage"
+             x:DataType="local:ClientsPageViewModel">
+    <Grid RowDefinitions="Auto, Auto, *" Margin="16" RowSpacing="12">
+        <TextBlock Grid.Row="0"
+                   Text="Clients"
+                   FontSize="24"
+                   FontWeight="Regular"
+                   Foreground="#2C3E50" />
+
+        <Border Grid.Row="1" Padding="12" Background="#F5F7FA" CornerRadius="8">
+            <StackPanel Spacing="8">
+                <TextBox Watermark="Search by name or Phone"
+                         Text="{Binding SearchText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" />
+
+                <Grid ColumnDefinitions="*, *, *, *" ColumnSpacing="8">
+                    <TextBox Grid.Column="0"
+                             Watermark="FullName"
+                             Text="{Binding FullName, Mode=TwoWay}" />
+                    <TextBox Grid.Column="1"
+                             Watermark="Phone"
+                             Text="{Binding PhoneNumber, Mode=TwoWay}" />
+                    <TextBox Grid.Column="2"
+                             Watermark="BirthDay: 2007-01-31"
+                             Text="{Binding BirthDayText, Mode=TwoWay}" />
+                    <TextBox Grid.Column="3"
+                             Watermark="RegistrationDay: 2026-06-29"
+                             Text="{Binding RegistrationDateText, Mode=TwoWay}" />
+                </Grid>
+
+                <Grid ColumnDefinitions="*, 2*, Auto, Auto" ColumnSpacing="8">
+                    <TextBox Grid.Column="0"
+                             Watermark="Status"
+                             Text="{Binding Status, Mode=TwoWay}" />
+                    <TextBox Grid.Column="1"
+                             Watermark="Note"
+                             Text="{Binding Note, Mode=TwoWay}" />
+                    <Button Grid.Column="2"
+                            Content="{Binding SaveButtonText}"
+                            Click="SaveClient_Click" />
+                    <Button Grid.Column="3"
+                            Content="Clear"
+                            Click="ClearForm_Click" />
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <ListBox Grid.Row="2" ItemsSource="{Binding Clients}">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:Clients">
+                    <Grid ColumnDefinitions="2*, *, *, *, 2*, Auto" ColumnSpacing="8">
+                        <TextBlock Grid.Column="0" Text="{Binding FullName}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding PhoneNumber}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="2" Text="{Binding BirthDay}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="3" Text="{Binding Status}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="4" Text="{Binding Note}" VerticalAlignment="Center" />
+
+                        <StackPanel Grid.Column="5" Orientation="Horizontal" Spacing="6">
+                            <Button Content="Edit" Click="EditClient_Click" />
+                            <Button Content="Delete" Click="DeleteClient_Click" />
+                        </StackPanel>
+                    </Grid>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</UserControl>
